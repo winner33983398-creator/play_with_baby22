@@ -1,14 +1,125 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>오늘 뭐하지? 휘.ver</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for a friendly look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nanum Gothic', sans-serif;
+        }
+        h1, h2, .accent-font {
+            font-family: 'Gaegu', cursive;
+        }
+        
+        /* Input Styles */
+        .input-group {
+            margin-bottom: var(--spacing-l);
+        }
+        label {
+            display: block;
+            margin-bottom: var(--spacing-s);
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: var(--spacing-m);
+            border: 2px solid var(--secondary-mint);
+            border-radius: var(--radius);
+            font-size: 16px;
+            background: var(--white);
+            transition: border-color 0.3s ease;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--primary-pink);
+        }
+        
+        .btn-primary {
+            background: var(--primary-pink);
+            color: var(--text-main);
+            font-weight: 800;
+            width: 100%;
+            margin-top: var(--spacing-m);
+            box-shadow: var(--shadow);
+        }
+        .btn-primary:active {
+            transform: scale(0.98);
+            box-shadow: none;
+        }
+
+        .chip-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-s);
+        }
+        .chip {
+            padding: 8px 16px;
+            background: var(--white);
+            border: 2px solid var(--secondary-mint);
+            border-radius: 50px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .chip.selected {
+            background: var(--primary-pink);
+            border-color: var(--primary-pink);
+        }
+    </style>
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <div id="app">
+        <header class="fade-in" style="text-align: center; margin-bottom: var(--spacing-xl); padding-top: var(--spacing-xl);">
+            <h1 style="font-size: 2.5rem; color: var(--text-main); margin-bottom: var(--spacing-s);">오늘 뭐하지? <span style="color: #FF8A80;">휘.ver</span></h1>
+            <p style="color: var(--text-soft); font-size: 1.1rem;">우리 휘를 위한 맞춤형 놀이 가이드</p>
+        </header>
+
+        <main id="main-content">
+            <section id="form-container" class="fade-in card">
+                <h2 style="margin-bottom: var(--spacing-m); text-align: center;">휘의 상태를 알려주세요!</h2>
+                
+                <div class="input-group">
+                    <label>휘의 월령</label>
+                    <div style="display: flex; gap: var(--spacing-s);">
+                        <input type="number" id="months" placeholder="개월" min="0" max="24" style="flex: 1;">
+                        <input type="number" id="days" placeholder="일" min="0" max="30" style="flex: 1;">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>마지막 수유 시간</label>
+                    <input type="time" id="last-feeding">
+                </div>
+
+                <div class="input-group">
+                    <label>오늘 휘의 컨디션 (중복 선택)</label>
+                    <div class="chip-group" id="condition-chips">
+                        <div class="chip" data-value="wonder-weeks">원더윅스</div>
+                        <div class="chip" data-value="teething">이앓이 중</div>
+                        <div class="chip" data-value="active">아주 활동적임</div>
+                        <div class="chip" data-value="fussy">조금 보챔</div>
+                        <div class="chip" data-value="sleepy">나른함</div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" id="recommend-btn">놀이 추천받기 ✨</button>
+            </section>
+
+            <section id="result-container" class="fade-in" style="display: none;"></section>
+        </main>
+
+        <footer style="text-align: center; margin-top: var(--spacing-xl); padding-bottom: var(--spacing-xl); color: var(--text-soft); font-size: 0.9rem;">
+            <p>© 2026 휘와 함께하는 성장 일기</p>
+        </footer>
+    </div>
+
+    <script type="module" src="main.js"></script>
 </body>
 </html>
